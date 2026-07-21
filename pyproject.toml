@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sabine-depcheck"
+version = "1.0.0"
+description = "Sabine Core — OWASP Dependency Check wrapper. Finds CVE vulnerabilities in project dependencies."
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "SmokerGreenOG"}]
+keywords = ["cve", "dependency-check", "owasp", "vulnerability", "sca"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+dependencies = [
+    "sabine-tool-api",
+]
+
+[project.entry-points."sabine_core.tools"]
+depcheck = "sabine_depcheck.plugin:create_plugin"
+
+[tool.setuptools.packages.find]
+include = ["sabine_depcheck*"]
