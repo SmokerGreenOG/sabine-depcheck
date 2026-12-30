@@ -1,59 +1,31 @@
 # sabine-depcheck
 
-<p align="center">
-  <strong>Dependency CVE Scanner (OWASP DC wrapper)</strong><br>
-  <em>Part of the Sabine Core 10-Tool Suite by SmokerGreenOG</em>
-</p>
+Identify the dependency audit integration for your build pipeline.
 
----
-
-## 📋 Overview
-
-Sabine Core — OWASP Dependency Check wrapper. Finds known CVE vulnerabilities in project dependencies.
-
-- **Version**: 1.0.0
-- **Type**: External Tool Wrapper
-- **License**: MIT
-- **Author**: SmokerGreenOG
-
----
+This beta package is a Python wrapper. For actual use you also need OWASP Dependency-Check, its Java runtime and advisory data. Check the upstream project’s platform support and license separately. The wrapper license grants no rights to redistribute upstream software.
 
 ## 🚀 Installation
 
-```bash
-# Install directly
-pip install -e .
+From a source checkout, use an activated Python 3.11 environment (package minimum 3.10). The commands work in PowerShell and POSIX shells. Git is needed for URLs. Installation may access the package registry.
 
-# Or with uv (recommended)
-uv pip install -e .
+```sh
+python -m pip install "git+https://github.com/SmokerGreenOG/sabine-tool-api.git@dafb2bdfb61872b57c8213d200fd9f011cffb390"
+python -m pip install .
 ```
 
 ## 🔧 Usage
 
-```python
-from importlib.metadata import entry_points
-
-# Discover the plugin
-for ep in entry_points(group="sabine_core.tools"):
-    if ep.name == "sabine-depcheck":
-        plugin = ep.load()()
-        break
-
-# Probe tool availability
-status = plugin.probe()
-print(f"Available: {status.available}, Version: {status.version}")
-
-# Execute a scan
-result = plugin.execute(request)
+```sh
+python -c "from sabine_depcheck.plugin import METADATA; print(METADATA.tool_id)"
 ```
 
----
+Expected output is `depcheck`. The ID identifies this importable plugin. This check reads local metadata only. It does not confirm availability of the external tool. See [the plugin declaration](sabine_depcheck/plugin.py) for the interface and [Tool API](https://github.com/SmokerGreenOG/sabine-tool-api) for the shared types.
 
 ## 🛡️ Security
 
-See [SECURITY.md](SECURITY.md) for full security policy.
+Use only authorized inputs. Keep credentials, paths and private reports out of issues. For a contribution, repeat the import check in a clean environment and include your Python version and a minimal synthetic example.
 
----
+[Choose a tool](https://github.com/SmokerGreenOG/SmokerGreenOG/blob/main/docs/ECOSYSTEM.md) · [Run the four-file example](https://github.com/SmokerGreenOG/SmokerGreenOG/blob/main/docs/WALKTHROUGH.md)
 
 ## 📄 License
 
